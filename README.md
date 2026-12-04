@@ -1,5 +1,7 @@
 # WiFiAlphaMan
 
+**MAKE WIFI ALPHA AGAIN.**
+
 **A terminal-style VPN console for Ubiquiti WiFiman Teleport — without the WiFiman GUI.**
 
 WiFiAlphaMan talks to the local `wifiman-desktopd` daemon on `127.0.0.1:63150`,
@@ -10,6 +12,21 @@ tunnel details in a dark ASCII interface. German/English UI, portable, no instal
 
 > Not affiliated with, endorsed by, or supported by Ubiquiti Inc.
 > No Ubiquiti software is bundled or redistributed by this repository.
+
+## Background
+
+The WiFiman Desktop client is known for a constant CPU load: its GUI keeps scanning
+Wi-Fi, discovering networks and polling the daemon. On thin clients and battery-powered
+devices this turns into battery drain, heat and fan noise — reported by users in
+Ubiquiti's community:
+
+> [WiFiman Desktop: Constant CPU usage / battery drain / overheating / thin clients](https://community.ui.com/questions/WifiMan-Desktop-Constant-CPU-usage-battery-drain-overheating-thin-clients/fd74bad2-1385-4fa6-a18f-e28f15f503e4)
+
+WiFiAlphaMan was started from that problem. It does **not** launch the WiFiman GUI at
+all: it only talks to the local `wifiman-desktopd` daemon (one status request every two
+seconds, roughly 1–2 ms), renders a small WPF window and otherwise stays idle. The
+daemon's own background discovery still runs, but the additional GUI load disappears —
+which is exactly what matters on thin clients and laptops.
 
 ---
 
@@ -28,6 +45,40 @@ tunnel details in a dark ASCII interface. German/English UI, portable, no instal
   WireGuard service are removed properly
 - **German / English** — selected automatically from the OS language
 - **Portable** — two files, no installer, no Python/Node, no background service of its own
+
+## Traffic levels
+
+WiFiAlphaMan tracks the total traffic of the current session and turns it into a
+game-scaled level. The level appears in the list header, e.g.
+`:: TELEPORT CONSOLES :: Level 11: Ah shit, here we download again.`
+
+| Level | Data volume | Game | Quote |
+| ---: | ---: | --- | --- |
+| 0 | 0 bytes | 0 BYTES. 0 GAINS | All Talk, no Traffic. |
+| 1 | 5 MB | Wing Commander | Floppy Disk Energy. |
+| 2 | 5.5 MB | DOOM | Yes, your VPN can run DOOM. |
+| 3 | 15 MB | DOOM II | Hell has bandwidth. |
+| 4 | 25 MB | Duke Nukem 3D | It's time to kick ass and transfer bytes. |
+| 5 | 80 MB | Quake | Quad Damage. Quad Traffic. |
+| 6 | 400 MB | Half-Life | Half-Life 3 still not found. |
+| 7 | 600 MB | Age of Empires II | Wololo! Your packets are mine. |
+| 8 | 950 MB | Diablo II | Stay awhile and download. |
+| 9 | 1.5 GB | Battlefield 1942 | Enemy bandwidth spotted. |
+| 10 | 2.2 GB | DOOM 3 | Rip and transfer. |
+| 11 | 4.7 GB | GTA: San Andreas | Ah shit, here we download again. |
+| 12 | 6 GB | TES IV: Oblivion | Stop right there, bandwidth criminal! |
+| 13 | 12 GB | Crysis | But can your router run Crysis? |
+| 14 | 16 GB | GTA IV | Niko, let's go downloading! |
+| 15 | 20 GB | Battlefield 3 | Bandwidth superiority achieved. |
+| 16 | 50 GB | The Witcher 3 | Toss a byte to your Witcher. |
+| 17 | 70 GB | Cyberpunk 2077 | Wake the fuck up, Samurai. |
+| 18 | 120 GB | GTA V - Legacy | Wasted. Bandwidth, that is. |
+| 19 | 150 GB | Red Dead Redemption 2 | I have a goddamn data plan, Arthur! |
+| 20 | 220 GB | GTA VI | Financially irresponsible bandwidth. |
+
+Level 0 already starts at "no traffic at all"; every later level is reached once the
+session total exceeds the previous threshold. The counter is per running session and
+starts again from zero after the app is restarted.
 
 ## Requirements
 
@@ -124,6 +175,8 @@ of Ubiquiti Inc. Use at your own risk.
 ---
 
 ## Deutsch
+
+**MAKE WIFI ALPHA AGAIN.**
 
 **WiFiAlphaMan** ist eine Terminal-Oberfläche für Ubiquiti WiFiman Teleport, die ohne
 die WiFiman-GUI arbeitet. Sie nutzt die lokale Daemon-API auf `127.0.0.1:63150`,
