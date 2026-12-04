@@ -1348,13 +1348,15 @@ function Convert-SourceLabel {
 
 function Get-SortLabel {
     param([string]$Key)
+    # Ueber die Uebersetzungstabelle, damit die Spaltentitel der gewaehlten
+    # Sprache folgen (vorher waren sie fest deutsch).
     switch ($Key) {
-        'Index' { '#' }
-        'Name' { 'NAME' }
-        'Model' { 'MODELL' }
-        'Ip' { 'IP' }
-        'Source' { 'QUELLE' }
-        default { 'NAME' }
+        'Index' { T 'col.idx' }
+        'Name' { T 'col.name' }
+        'Model' { T 'col.model' }
+        'Ip' { T 'col.ip' }
+        'Source' { T 'col.source' }
+        default { T 'col.name' }
     }
 }
 
@@ -1876,6 +1878,7 @@ function Apply-Language {
     $columns[2].Header = T 'col.model'
     $columns[3].Header = T 'col.ip'
     $columns[4].Header = T 'col.source'
+    Update-SortHeaders
     $btnRefresh.Content = T 'btn.refresh'
     $btnConnect.Content = T 'btn.connect'
     $btnDisconnect.Content = T 'btn.disconnect'
