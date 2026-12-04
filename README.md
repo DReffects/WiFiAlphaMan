@@ -1,6 +1,6 @@
-# WiFiAlphaMan
+﻿# WiFiAlphaMan
 
-**MAKE WIFI ALPHA AGAIN.**
+**MAKE VPN ALPHA AGAIN.**
 
 **A terminal-style VPN console for Ubiquiti WiFiman Teleport — without the WiFiman GUI.**
 
@@ -176,7 +176,7 @@ of Ubiquiti Inc. Use at your own risk.
 
 ## Deutsch
 
-**MAKE WIFI ALPHA AGAIN.**
+**MAKE VPN ALPHA AGAIN.**
 
 **WiFiAlphaMan** ist eine Terminal-Oberfläche für Ubiquiti WiFiman Teleport, die ohne
 die WiFiman-GUI arbeitet. Sie nutzt die lokale Daemon-API auf `127.0.0.1:63150`,
